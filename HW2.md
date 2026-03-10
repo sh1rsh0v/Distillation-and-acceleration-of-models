@@ -109,6 +109,7 @@ $$L = \alpha \cdot L_{CE}(y_{student}, y_{true}) + (1-\alpha) \cdot T^2 \cdot L_
 #### Механизм ускорения
 
 До прунинга: Conv2d(256, 256, 3×3) → 256 × 256 × 9 = 589,824 параметров 
+
 После (30%): Conv2d(256, 179, 3×3) → 256 × 179 × 9 = 412,416 параметров (-30%)
 
 
@@ -144,6 +145,7 @@ $$L = \alpha \cdot L_{CE}(y_{student}, y_{true}) + (1-\alpha) \cdot T^2 \cdot L_
 #### Механизм ускорения
 
 FP32: weight (32 bit) × activation (32 bit) → accumulate in FP32 
+
 INT8: weight (8 bit) × activation (8 bit) → accumulate in INT32 → rescale
 
 - Размер модели уменьшается в ~4 раза
